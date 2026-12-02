@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Paste holdings for two funds as ticker and weight, comma, tab or semicolon separated",
+    "Weight overlap: the sum of the smaller weight in each shared stock",
+    "Counts how many of fund A's holdings also appear in fund B",
+    "Lists shared holdings side by side and the top holdings unique to each fund",
+    "Combined exposure table for any split of your money between the two funds"
+  ],
+  "how": "Each list is rescaled so its weights sum to 100. Overlap is `sum of min(weight A, weight B)` over the tickers both funds hold. Combined exposure at a split `s` is `s x weight A + (1 - s) x weight B` for each ticker. Nothing is sent anywhere; the lists stay in your browser.",
+  "topics": ["etf", "portfolio-analysis", "index-funds", "diversification", "personal-finance"]
+}

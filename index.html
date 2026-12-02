@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ETF Overlap Checker · Free Open-Source Calculator</title>
+<meta name="description" content="Paste two ETF holdings lists and see how much they really overlap.">
+<meta property="og:title" content="ETF Overlap Checker">
+<meta property="og:description" content="Paste two ETF holdings lists and see how much they really overlap.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/etf-overlap-checker/">
+<meta property="og:image" content="https://essa-shakeel.github.io/etf-overlap-checker/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/etf-overlap-checker/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#42 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/etf-overlap-checker">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>ETF Overlap Checker</h1>
+    <p class="lead">Paste two ETF holdings lists and see how much they really overlap.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <label class="field"><span>Fund A holdings</span><textarea name="a" rows="11" spellcheck="false">Ticker,Weight
+NVDA,7.4
+AAPL,6.6
+MSFT,6.4
+AMZN,3.9
+GOOGL,2.2
+GOOG,1.8
+META,2.8
+AVGO,2.6
+TSLA,2.0
+BRK.B,1.6</textarea><small>S&amp;P 500 index ETF, top 10. Ticker and weight, one holding per line.</small></label>
+      <label class="field"><span>Fund B holdings</span><textarea name="b" rows="11" spellcheck="false">Ticker,Weight
+NVDA,9.1
+MSFT,8.3
+AAPL,7.9
+AMZN,5.2
+AVGO,4.1
+META,3.8
+TSLA,3.3
+GOOGL,2.6
+GOOG,2.4
+COST,2.0</textarea><small>Nasdaq-100 index ETF, top 10. Weights are rescaled to 100.</small></label>
+      <div class="row">
+        <label class="field"><span>Share of your money in fund A (%)</span><input type="number" name="split" value="50" min="0" max="100" step="any"><small>Remainder goes to fund B</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Shared holdings</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Bar chart of each shared holding's weight in fund A and fund B"></canvas></div>
+      <div id="table"></div>
+      <h3>Only in one fund</h3>
+      <div id="unique"></div>
+      <h3>Combined exposure at your split</h3>
+      <div id="blend"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each list is rescaled so its weights add up to 100%. Top-10 lists add up to less than that, so rescaling lets you compare them directly.</p>
+    <p><strong>Weight overlap</strong> is the sum, over every ticker in both funds, of the smaller of the two weights: <code>sum of min(weight A, weight B)</code>. Two identical funds score 100%, and two funds with no stocks in common score 0%.</p>
+    <p><strong>Shared holdings</strong> is the share of fund A's holdings that also appear in fund B, counted by number, not weight. The combined exposure table shows what you hold if you split your money between the two funds at the share you choose.</p>
+    <p>Limits: the sample weights are approximate. Paste the current holdings from each fund's website to check. Overlap says nothing about future returns, and fees, currency and tax are not compared.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/etf-overlap-checker">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

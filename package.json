@@ -1,0 +1,14 @@
+{
+  "name": "etf-overlap-checker",
+  "version": "1.0.0",
+  "description": "Paste two ETF holdings lists and see how much they really overlap.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/etf-overlap-checker/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
